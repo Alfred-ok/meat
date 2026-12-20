@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cave Ostara — Boucherie</title>
+  <meta name="description"
+    content="Forty-five-day dry-aged ribeye, seared over oak embers and served on stone. Order from Cave Ostara Boucherie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5..100,100..900&family=Montserrat:wght@400..700&family=Inter:wght@400..600&display=block"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0805;
+      --bg2: #120d08;
+      --ink: #f3ede0;
+      --mute: rgba(243, 237, 224, .64);
+      --gold: #c2a670;
+      --gold2: #8b7448;
+      --ember: #d9692c;
+      --line: rgba(243, 237, 224, .14);
+      --pad: clamp(20px, 4vw, 58px)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      background: var(--bg)
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    body.loading {
+      overflow: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      background: none;
+      border: 0;
+      cursor: pointer
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    .mont {
+      font-family: Montserrat, system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .18em
+    }
+
+    .disp {
+      font-family: 'Noto Serif Display', Georgia, serif;
+      font-stretch: 72%;
+      font-weight: 620;
+      line-height: .95;
+      text-transform: uppercase;
+      letter-spacing: -.005em
+    }
+
+    .it {
+      font-style: normal
+    }
+
+    .ch .disp {
+      text-shadow: 0 6px 40px rgba(0, 0, 0, .55)
+    }
+
+    .ch .gold {
+      text-shadow: none;
+      filter: drop-shadow(0 4px 22px rgba(0, 0, 0, .75))
+    }
+
+    .gold {
+      background: linear-gradient(#e2cb93, #8b7448);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold)
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: currentColor
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height: 1.7;
+      color: rgba(243, 237, 224, .82);
+      max-width: 30em
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 25px;
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background .3s, color .3s, transform .3s;
+      white-space: nowrap
+    }
+
+    .btn.solid {
+      background: var(--gold);
+      color: #140f07
+    }
+
+    .btn.solid:hover {
+      background: var(--ink)
+    }
+
+    .btn.ghost {
+      border: 1px solid rgba(243, 237, 224, .75)
+    }
+
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--gold);
+      outline-offset: 4px
+    }
+
+    /* ---------- loader ---------- */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      transition: opacity .9s ease, visibility .9s
+    }
+
+    #loader.done {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .ld {
+      text-align: center
+    }
+
+    .ld .logo {
+      font-size: 84px
+    }
+
+    .ld .bar {
+      width: 220px;
+      height: 1px;
+      background: var(--line);
+      margin: 30px auto 16px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .ld .bar i {
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      transition: transform .25s
+    }
+
+    .ld .pct {
+      font-size: 10.5px;
+      color: var(--mute)
+    }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px var(--pad);
+      transition: background .4s, padding .4s, backdrop-filter .4s
+    }
+
+    .nav.solid {
+      background: rgba(11, 8, 5, .82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding-top: 12px;
+      padding-bottom: 12px
+    }
+
+    .logo {
+      font-family: 'Noto Serif Display', Georgia, serif;
+      font-stretch: 80%;
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--gold);
+      font-size: 40px
+    }
+
+    .nav .div {
+      width: 1px;
+      height: 22px;
+      background: rgba(243, 237, 224, .45)
+    }
+
+    .nav .brand {
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .nav .links {
+      margin-left: auto;
+      display: flex;
+      gap: 34px;
+      font-size: 11px;
+      font-weight: 500
+    }
+
+    .nav .links a {
+      transition: color .3s
+    }
+
+    .nav .links a:hover {
+      color: var(--gold)
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 8px 0 20px;
+      border: 1px solid rgba(243, 237, 224, .8);
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: background .3s, color .3s;
+      white-space: nowrap
+    }
+
+    .pill:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .pill .n {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #140f07;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      letter-spacing: 0;
+      padding: 0 6px;
+      transition: transform .35s cubic-bezier(.3, 1.6, .5, 1)
+    }
+
+    .pill .n.bump {
+      transform: scale(1.3)
+    }
+
+    @media(max-width:900px) {
+
+      .nav .links,
+      .nav .div,
+      .nav .brand {
+        display: none
+      }
+
+      .nav .pill {
+        margin-left: auto
+      }
+    }
+
+    /* ---------- scroll film ---------- */
+    #film {
+      position: relative;
+      height: 900vh
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      perspective: 1600px;
+      background: var(--bg)
+    }
+
+    #cv {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: 50% 55%;
+      will-change: transform
+    }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(130% 95% at 50% 52%, transparent 52%, rgba(11, 8, 5, .8) 100%),
+        linear-gradient(90deg, rgba(11, 8, 5, .6), transparent 34%, transparent 66%, rgba(11, 8, 5, .5)),
+        linear-gradient(rgba(11, 8, 5, .55), transparent 18%, transparent 70%, rgba(11, 8, 5, .92))
+    }
+
+    .ch {
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    .ch [data-r] {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .ch .pa {
+      pointer-events: auto
+    }
+
+    .wrap {
+      position: absolute
+    }
+
+    .ch h2 {
+      font-size: clamp(46px, 6.6vw, 112px);
+      margin: 18px 0 22px
+    }
+
+    #c1 .wrap {
+      left: var(--pad);
+      bottom: clamp(48px, 11vh, 120px);
+      max-width: min(820px, 92vw)
+    }
+
+    #c1 h1 {
+      font-size: clamp(60px, 10vw, 172px);
+      margin: 20px 0 24px
+    }
+
+    .cue {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      translate: -50% 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      color: var(--mute)
+    }
+
+    .cue i {
+      width: 1px;
+      height: 46px;
+      background: linear-gradient(var(--gold), transparent);
+      transform-origin: top;
+      animation: cue 2.2s cubic-bezier(.6, 0, .3, 1) infinite
+    }
+
+    @keyframes cue {
+      0% {
+        transform: scaleY(0)
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top
+      }
+
+      51% {
+        transform-origin: bottom
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom
+      }
+    }
+
+    #c2 .wrap {
+      right: calc(var(--pad) + 70px);
+      top: 50%;
+      translate: 0 -50%;
+      max-width: 440px
+    }
+
+    .temp {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 28px
+    }
+
+    .temp b {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: clamp(54px, 5.4vw, 84px);
+      line-height: 1
+    }
+
+    .temp span {
+      font-size: 11px;
+      color: var(--mute)
+    }
+
+    #c3 .wrap {
+      left: var(--pad);
+      top: clamp(96px, 14vh, 150px);
+      max-width: 600px
+    }
+
+    #c3 h2 {
+      margin-bottom: 0
+    }
+
+    .co {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 300px
+    }
+
+    .co i {
+      flex: none;
+      width: clamp(30px, 6vw, 110px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), rgba(194, 166, 112, .15))
+    }
+
+    .co i::after {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(194, 166, 112, .2);
+      translate: -3px -3px
+    }
+
+    .co.r {
+      flex-direction: row-reverse;
+      text-align: right
+    }
+
+    .co.r i {
+      background: linear-gradient(270deg, var(--gold), rgba(194, 166, 112, .15))
+    }
+
+    .co.r i::after {
+      margin-left: auto;
+      translate: 3px -3px
+    }
+
+    .co b {
+      display: block;
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 6px
+    }
+
+    .co span {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(243, 237, 224, .85)
+    }
+
+    .co1 {
+      left: calc(50% - 470px);
+      top: 44%;
+      flex-direction: row-reverse;
+      text-align: right
+    }
+
+    .co1 i {
+      background: linear-gradient(270deg, var(--gold), rgba(194, 166, 112, .15))
+    }
+
+    .co1 i::after {
+      margin-left: auto;
+      translate: 3px -3px
+    }
+
+    .co2 {
+      left: calc(50% - 470px);
+      top: 68%;
+      flex-direction: row-reverse;
+      text-align: right
+    }
+
+    .co2 i {
+      background: linear-gradient(270deg, var(--gold), rgba(194, 166, 112, .15))
+    }
+
+    .co2 i::after {
+      margin-left: auto;
+      translate: 3px -3px
+    }
+
+    .co3 {
+      left: calc(50% + 150px);
+      top: 30%
+    }
+
+    .co4 {
+      left: calc(50% + 170px);
+      top: 60%
+    }
+
+    #c4 .wrap {
+      left: var(--pad);
+      top: 50%;
+      translate: 0 -50%;
+      max-width: 520px
+    }
+
+    .stats {
+      display: flex;
+      gap: clamp(22px, 3vw, 44px);
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line)
+    }
+
+    .stats b {
+      display: block;
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: clamp(34px, 3.4vw, 52px);
+      line-height: 1;
+      color: var(--ink)
+    }
+
+    .stats span {
+      display: block;
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--mute)
+    }
+
+    #c5 .wrap.t {
+      left: 0;
+      right: 0;
+      top: clamp(92px, 13vh, 140px);
+      text-align: center
+    }
+
+    #c5 .eyebrow {
+      justify-content: center
+    }
+
+    #c5 .eyebrow::after {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: currentColor
+    }
+
+    #c5 h2 {
+      margin-bottom: 0
+    }
+
+    .buy {
+      left: 50%;
+      bottom: clamp(26px, 5vh, 54px);
+      translate: -50% 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.4vw, 34px);
+      padding: 14px 14px 14px 30px;
+      border-radius: 44px;
+      background: rgba(20, 15, 9, .62);
+      border: 1px solid rgba(243, 237, 224, .16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      white-space: nowrap
+    }
+
+    .buy .nm b {
+      display: block;
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 76%;
+      font-weight: 600;
+      font-size: 22px;
+      text-transform: uppercase;
+      line-height: 1.1
+    }
+
+    .buy .nm span {
+      font-size: 10px;
+      color: var(--mute)
+    }
+
+    .buy .pr {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--gold)
+    }
+
+    .buy .sep {
+      width: 1px;
+      height: 40px;
+      background: var(--line)
+    }
+
+    .rail {
+      position: absolute;
+      right: var(--pad);
+      top: 50%;
+      translate: 0 -50%;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      align-items: flex-end
+    }
+
+    .rail a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      color: rgba(243, 237, 224, .4);
+      transition: color .4s
+    }
+
+    .rail a em {
+      font-style: normal;
+      opacity: 0;
+      translate: 8px 0;
+      transition: opacity .4s, translate .4s
+    }
+
+    .rail a::after {
+      content: '';
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+      transition: width .4s
+    }
+
+    .rail a.on {
+      color: var(--gold)
+    }
+
+    .rail a.on em {
+      opacity: 1;
+      translate: 0 0
+    }
+
+    .rail a.on::after {
+      width: 34px
+    }
+
+    .prog {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--gold);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      opacity: .85
+    }
+
+    @media(max-width:1100px) {
+
+      .co1,
+      .co2 {
+        left: var(--pad)
+      }
+
+      .co3,
+      .co4 {
+        left: auto;
+        right: calc(var(--pad) + 70px)
+      }
+
+      .co.r,
+      .co3,
+      .co4 {
+        flex-direction: row-reverse
+      }
+    }
+
+    @media(max-width:760px) {
+
+      .rail,
+      .cue {
+        display: none
+      }
+
+      #c1 .wrap,
+      #c2 .wrap,
+      #c4 .wrap {
+        left: 20px;
+        right: 20px;
+        top: auto;
+        bottom: 38px;
+        translate: none;
+        max-width: none
+      }
+
+      #c3 .wrap {
+        left: 20px;
+        right: 20px;
+        top: 90px
+      }
+
+      #c1 h1 {
+        font-size: clamp(50px, 15vw, 84px)
+      }
+
+      .ch h2 {
+        font-size: clamp(40px, 12vw, 64px);
+        margin: 12px 0 14px
+      }
+
+      .lead {
+        font-size: 14.5px
+      }
+
+      .co {
+        position: absolute;
+        max-width: none;
+        gap: 0
+      }
+
+      .co i {
+        display: none
+      }
+
+      .co,
+      .co.r {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left
+      }
+
+      .co span {
+        font-size: 12.5px
+      }
+
+      .co1 {
+        left: 20px;
+        top: auto;
+        bottom: 118px;
+        width: calc(50% - 30px)
+      }
+
+      .co3 {
+        left: auto;
+        right: 20px;
+        top: auto;
+        bottom: 118px;
+        width: calc(50% - 30px)
+      }
+
+      .co2 {
+        left: 20px;
+        top: auto;
+        bottom: 34px;
+        width: calc(50% - 30px)
+      }
+
+      .co4 {
+        left: auto;
+        right: 20px;
+        top: auto;
+        bottom: 34px;
+        width: calc(50% - 30px)
+      }
+
+      .stats {
+        margin-top: 20px;
+        padding-top: 18px
+      }
+
+      .buy {
+        left: 16px;
+        right: 16px;
+        translate: none;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        border-radius: 24px;
+        padding: 18px 18px 16px;
+        gap: 14px
+      }
+
+      .buy .sep {
+        display: none
+      }
+
+      .buy .btn {
+        flex: 1
+      }
+
+      .temp {
+        margin-top: 16px
+      }
+    }
+
+    /* ---------- sections ---------- */
+    section.blk {
+      position: relative;
+      padding: clamp(90px, 14vh, 160px) var(--pad)
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: clamp(40px, 6vh, 70px);
+      flex-wrap: wrap
+    }
+
+    .head h2 {
+      font-size: clamp(46px, 6vw, 100px);
+      margin-top: 18px
+    }
+
+    .head p {
+      max-width: 26em
+    }
+
+    /* cuts */
+    #cuts {
+      background: linear-gradient(var(--bg), var(--bg2))
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 28px)
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0f0b07;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .4s, transform .5s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .card:hover {
+      border-color: rgba(194, 166, 112, .5);
+      transform: translateY(-6px)
+    }
+
+    .card .ph {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #000
+    }
+
+    .card .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .card:hover .ph img {
+      transform: scale(1.06)
+    }
+
+    .card .tg {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(11, 8, 5, .7);
+      backdrop-filter: blur(8px);
+      color: var(--gold)
+    }
+
+    .card .bd {
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1
+    }
+
+    .card h3 {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 74%;
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1;
+      text-transform: uppercase
+    }
+
+    .card .meta {
+      font-size: 10px;
+      color: var(--gold)
+    }
+
+    .card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--mute)
+    }
+
+    .card .ft {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line)
+    }
+
+    .card .pr {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: 38px;
+      line-height: 1
+    }
+
+    .card .pr small {
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--mute);
+      margin-left: 4px
+    }
+
+    .card .btn {
+      height: 44px;
+      padding: 0 20px
+    }
+
+    @media(max-width:980px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        flex-direction: row
+      }
+
+      .card .ph {
+        aspect-ratio: auto;
+        width: 42%
+      }
+    }
+
+    @media(max-width:600px) {
+      .card {
+        flex-direction: column
+      }
+
+      .card .ph {
+        width: auto;
+        aspect-ratio: 16/10
+      }
+    }
+
+    /* craft */
+    #craft {
+      background: var(--bg2);
+      border-top: 1px solid var(--line)
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line)
+    }
+
+    .step {
+      padding: 40px clamp(18px, 2.4vw, 40px) 10px 0;
+      border-right: 1px solid var(--line)
+    }
+
+    .step+.step {
+      padding-left: clamp(18px, 2.4vw, 40px)
+    }
+
+    .step:last-child {
+      border-right: 0
+    }
+
+    .step .no {
+      font-size: 10.5px;
+      color: var(--gold)
+    }
+
+    .step b {
+      display: block;
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: clamp(60px, 6.4vw, 104px);
+      line-height: 1;
+      margin: 24px 0 6px
+    }
+
+    .step h3 {
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    .step p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--mute);
+      max-width: 24em
+    }
+
+    @media(max-width:820px) {
+      .steps {
+        grid-template-columns: 1fr
+      }
+
+      .step,
+      .step+.step {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 30px 0
+      }
+    }
+
+    /* doneness */
+    #done {
+      background: linear-gradient(var(--bg2), var(--bg))
+    }
+
+    .dn {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(30px, 6vw, 100px);
+      align-items: center
+    }
+
+    .dn h2 {
+      font-size: clamp(46px, 6vw, 100px);
+      margin: 18px 0 22px
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 30px
+    }
+
+    .tabs button {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 21px;
+      border: 1px solid var(--line);
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--mute);
+      transition: all .3s
+    }
+
+    .tabs button:hover {
+      color: var(--ink);
+      border-color: rgba(243, 237, 224, .4)
+    }
+
+    .tabs button[aria-pressed=true] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #140f07
+    }
+
+    .dinfo {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap
+    }
+
+    .dinfo b {
+      display: block;
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1
+    }
+
+    .dinfo span {
+      display: block;
+      margin-top: 8px;
+      font-size: 10px;
+      color: var(--mute)
+    }
+
+    .dnote {
+      margin-top: 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(243, 237, 224, .8);
+      min-height: 3.4em;
+      max-width: 30em
+    }
+
+    .slice {
+      position: relative;
+      aspect-ratio: 1.2;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 60px 90px -40px rgba(0, 0, 0, .9)
+    }
+
+    .slice img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 60%;
+      transform: scale(1.5);
+      transform-origin: 58% 58%;
+      transition: filter .9s ease
+    }
+
+    .slice::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(90% 80% at 55% 55%, transparent 55%, rgba(11, 8, 5, .7))
+    }
+
+    .slice .lbl {
+      position: absolute;
+      left: 22px;
+      bottom: 20px;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(11, 8, 5, .7);
+      backdrop-filter: blur(8px)
+    }
+
+    @media(max-width:860px) {
+      .dn {
+        grid-template-columns: 1fr
+      }
+
+      .slice {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto
+      }
+    }
+
+    /* order */
+    #order {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      text-align: center
+    }
+
+    #order .bgimg {
+      position: absolute;
+      inset: 0;
+      background: url(assets/frames/f350.jpg) center/cover no-repeat;
+      transform: scale(1.15)
+    }
+
+    #order::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(70% 70% at 50% 50%, rgba(11, 8, 5, .6), rgba(11, 8, 5, .95)), linear-gradient(rgba(11, 8, 5, 1), rgba(11, 8, 5, .2) 30%, rgba(11, 8, 5, .2) 70%, rgba(11, 8, 5, 1))
+    }
+
+    #order .in {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      width: 100%
+    }
+
+    #order .eyebrow {
+      justify-content: center
+    }
+
+    #order .eyebrow::after {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: currentColor
+    }
+
+    #order h2 {
+      font-size: clamp(52px, 8vw, 136px);
+      margin: 20px 0 22px
+    }
+
+    #order .lead {
+      margin: 0 auto
+    }
+
+    #form {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr .7fr 1fr auto;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 40px;
+      background: rgba(20, 15, 9, .65);
+      border: 1px solid rgba(243, 237, 224, .16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align: left
+    }
+
+    #form label {
+      position: relative;
+      display: block
+    }
+
+    #form label span {
+      position: absolute;
+      left: 22px;
+      top: 9px;
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--gold);
+      pointer-events: none
+    }
+
+    #form input,
+    #form select {
+      width: 100%;
+      height: 56px;
+      padding: 18px 20px 0 22px;
+      border-radius: 28px;
+      border: 1px solid transparent;
+      background: rgba(243, 237, 224, .06);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .3s, background .3s;
+      appearance: none;
+      -webkit-appearance: none;
+      color-scheme: dark
+    }
+
+    #form input:focus,
+    #form select:focus {
+      border-color: rgba(194, 166, 112, .6);
+      background: rgba(243, 237, 224, .09)
+    }
+
+    #form select option {
+      background: #1a130c
+    }
+
+    #form .btn {
+      height: 56px;
+      border-radius: 28px
+    }
+
+    .fine {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    @media(max-width:980px) {
+      #form {
+        grid-template-columns: 1fr 1fr;
+        border-radius: 24px
+      }
+
+      #form .btn {
+        grid-column: 1/-1
+      }
+    }
+
+    @media(max-width:520px) {
+      #form {
+        grid-template-columns: 1fr
+      }
+    }
+
+    footer {
+      padding: 56px var(--pad) 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--mute)
+    }
+
+    footer .logo {
+      font-size: 56px;
+      display: block;
+      margin-bottom: 14px
+    }
+
+    footer nav {
+      display: flex;
+      gap: 28px;
+      font-size: 10.5px
+    }
+
+    footer nav a:hover {
+      color: var(--gold)
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 95;
+      translate: -50% 30px;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 22px;
+      border-radius: 30px;
+      background: #f3ede0;
+      color: #140f07;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .6);
+      transition: opacity .4s, translate .5s cubic-bezier(.2, .8, .2, 1);
+      max-width: calc(100vw - 32px)
+    }
+
+    .toast.on {
+      opacity: 1;
+      translate: -50% 0
+    }
+
+    .toast i {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: grid;
+      place-items: center
+    }
+
+
+    /* ---------- bag + checkout drawer ---------- */
+    body.dopen {
+      overflow: hidden
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 3, 2, .62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .5s, visibility .5s
+    }
+
+    body.dopen .scrim {
+      opacity: 1;
+      visibility: visible
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 91;
+      width: min(580px, 100vw);
+      background: #100c08;
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      visibility: hidden;
+      transition: transform .65s cubic-bezier(.7, 0, .2, 1), visibility .65s
+    }
+
+    body.dopen .drawer {
+      transform: none;
+      visibility: visible
+    }
+
+    .dh {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px 32px 20px
+    }
+
+    .dh h2 {
+      font-size: clamp(38px, 5vw, 50px);
+      margin-top: 12px
+    }
+
+    .x {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      transition: background .3s, border-color .3s
+    }
+
+    .x:hover {
+      background: rgba(243, 237, 224, .08);
+      border-color: rgba(243, 237, 224, .4)
+    }
+
+    .st4 {
+      display: flex;
+      gap: 6px;
+      padding: 0 32px 20px;
+      list-style: none;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .st4 li {
+      flex: 1;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(243, 237, 224, .32);
+      padding-top: 12px;
+      border-top: 2px solid rgba(243, 237, 224, .1);
+      transition: color .4s, border-color .4s
+    }
+
+    .st4 li.done {
+      color: var(--mute);
+      border-color: var(--gold2)
+    }
+
+    .st4 li.done[data-go] {
+      cursor: pointer
+    }
+
+    .st4 li.done[data-go]:hover {
+      color: var(--ink)
+    }
+
+    .st4 li.on {
+      color: var(--gold);
+      border-color: var(--gold)
+    }
+
+    .dbody {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 8px 32px 28px
+    }
+
+    .dbody::-webkit-scrollbar {
+      width: 6px
+    }
+
+    .dbody::-webkit-scrollbar-thumb {
+      background: rgba(243, 237, 224, .15);
+      border-radius: 3px
+    }
+
+    .pane {
+      animation: pin .5s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    @keyframes pin {
+      from {
+        opacity: 0;
+        transform: translateX(18px)
+      }
+    }
+
+    .dfoot {
+      border-top: 1px solid var(--line);
+      padding: 18px 32px 24px;
+      background: #0c0906
+    }
+
+    .dfoot .acts {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .dfoot .acts .btn {
+      flex: 1
+    }
+
+    .dfoot .acts .btn.ghost {
+      flex: 0 0 auto
+    }
+
+    .btn[disabled] {
+      opacity: .5;
+      pointer-events: none
+    }
+
+    .sub-h {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 28px 0 12px
+    }
+
+    .li {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .li .th {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #000
+    }
+
+    .li .th.ic {
+      display: grid;
+      place-items: center;
+      background: rgba(194, 166, 112, .1);
+      color: var(--gold);
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-size: 28px;
+      font-weight: 600
+    }
+
+    .li b {
+      display: block;
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 74%;
+      font-weight: 620;
+      font-size: 21px;
+      line-height: 1.05;
+      text-transform: uppercase
+    }
+
+    .li small {
+      display: block;
+      margin-top: 4px;
+      font-size: 9.5px;
+      color: var(--mute)
+    }
+
+    .qty {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      height: 34px
+    }
+
+    .qty button {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      color: var(--mute);
+      transition: color .2s
+    }
+
+    .qty button:hover {
+      color: var(--ink)
+    }
+
+    .qty span {
+      min-width: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .li .pp {
+      text-align: right
+    }
+
+    .li .pp div {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 620;
+      font-size: 24px;
+      line-height: 1
+    }
+
+    .li .pp button {
+      margin-top: 12px;
+      font-size: 9px;
+      color: var(--mute);
+      letter-spacing: .14em;
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .li .pp button:hover {
+      color: var(--ink)
+    }
+
+    .adds {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .add {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: left;
+      transition: border-color .3s, background .3s
+    }
+
+    .add:hover {
+      border-color: rgba(194, 166, 112, .5);
+      background: rgba(194, 166, 112, .05)
+    }
+
+    .add b {
+      display: block;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .add span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .add em {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 10px;
+      color: var(--gold)
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px 0 30px
+    }
+
+    .empty .logo {
+      font-size: 64px;
+      opacity: .5
+    }
+
+    .empty p {
+      margin: 18px auto 26px;
+      color: var(--mute);
+      max-width: 22em;
+      line-height: 1.6;
+      font-size: 15px
+    }
+
+    .meter {
+      font-size: 13px;
+      color: var(--mute);
+      margin-bottom: 14px
+    }
+
+    .meter i {
+      display: block;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(243, 237, 224, .1);
+      margin-top: 10px;
+      overflow: hidden
+    }
+
+    .meter i::after {
+      content: '';
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: var(--gold);
+      transition: width .6s
+    }
+
+    .meter strong {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--mute);
+      padding: 4px 0
+    }
+
+    .row.tot {
+      color: var(--ink);
+      font-weight: 600;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid var(--line)
+    }
+
+    .row.tot.flat {
+      border: 0;
+      margin: 0;
+      padding: 0
+    }
+
+    .row.tot b {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 620;
+      font-size: 32px;
+      line-height: 1
+    }
+
+    .ck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .ck .w {
+      grid-column: 1/-1
+    }
+
+    .ck label {
+      position: relative;
+      display: block
+    }
+
+    .ck label>span {
+      position: absolute;
+      left: 18px;
+      top: 9px;
+      font-family: Montserrat, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--gold);
+      pointer-events: none
+    }
+
+    .ck input,
+    .ck textarea {
+      width: 100%;
+      height: 56px;
+      padding: 20px 18px 0;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(243, 237, 224, .04);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color .3s, background .3s;
+      color-scheme: dark
+    }
+
+    .ck textarea {
+      height: 92px;
+      padding-top: 26px;
+      resize: none;
+      line-height: 1.5
+    }
+
+    .ck input:focus,
+    .ck textarea:focus {
+      border-color: rgba(194, 166, 112, .7);
+      background: rgba(243, 237, 224, .07)
+    }
+
+    .ck input:user-invalid {
+      border-color: #c0503a
+    }
+
+    .ck input::placeholder,
+    .ck textarea::placeholder {
+      color: rgba(243, 237, 224, .3)
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px
+    }
+
+    .opt {
+      position: relative;
+      display: block;
+      cursor: pointer
+    }
+
+    .opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .opt>div {
+      height: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: border-color .3s, background .3s
+    }
+
+    .opt b {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600
+    }
+
+    .opt span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--mute);
+      line-height: 1.45
+    }
+
+    .opt:hover>div {
+      border-color: rgba(243, 237, 224, .35)
+    }
+
+    .opt input:checked+div {
+      border-color: var(--gold);
+      background: rgba(194, 166, 112, .08)
+    }
+
+    .opt input:focus-visible+div {
+      outline: 1px solid var(--gold);
+      outline-offset: 3px
+    }
+
+    .opt input:disabled+div {
+      opacity: .4;
+      cursor: not-allowed
+    }
+
+    .pms {
+      display: grid;
+      gap: 10px
+    }
+
+    .pms .opt>div {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px
+    }
+
+    .pms .opt>div::before {
+      content: '';
+      flex: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(243, 237, 224, .4);
+      transition: border .25s
+    }
+
+    .pms .opt input:checked+div::before {
+      border: 5.5px solid var(--gold)
+    }
+
+    .pms .opt .tg2 {
+      margin-left: auto;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--mute);
+      border: 1px solid var(--line);
+      padding: 5px 9px;
+      border-radius: 10px;
+      white-space: nowrap
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px
+    }
+
+    .box+.box {
+      margin-top: 10px
+    }
+
+    .box .hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 10px
+    }
+
+    .box .hd button {
+      font-size: 9px;
+      color: var(--mute);
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .box p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(243, 237, 224, .85)
+    }
+
+    .box .it2 {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      padding: 3px 0;
+      color: rgba(243, 237, 224, .85)
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--mute)
+    }
+
+    .hero2 {
+      border-radius: 18px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(194, 166, 112, .16), rgba(194, 166, 112, .03));
+      border: 1px solid rgba(194, 166, 112, .3);
+      margin-top: 12px
+    }
+
+    .hero2 .on2 {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold)
+    }
+
+    .hero2 h3 {
+      font-family: 'Noto Serif Display', serif;
+      font-stretch: 72%;
+      font-weight: 620;
+      font-size: 36px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin: 10px 0 8px
+    }
+
+    .hero2 p {
+      font-size: 14px;
+      color: rgba(243, 237, 224, .8);
+      line-height: 1.6
+    }
+
+    .hero2 .bar2 {
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(243, 237, 224, .12);
+      margin-top: 18px;
+      overflow: hidden
+    }
+
+    .hero2 .bar2 i {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+      transition: width 1s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .tl {
+      list-style: none;
+      margin: 26px 0 8px
+    }
+
+    .tl li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      gap: 14px;
+      padding-bottom: 22px
+    }
+
+    .tl li::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 24px;
+      bottom: 2px;
+      width: 1px;
+      background: rgba(243, 237, 224, .12)
+    }
+
+    .tl li:last-child::before {
+      display: none
+    }
+
+    .tl li.done::before {
+      background: var(--gold2)
+    }
+
+    .tl .dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 237, 224, .2);
+      display: grid;
+      place-items: center;
+      background: #100c08;
+      position: relative;
+      z-index: 1
+    }
+
+    .tl li.done .dot {
+      background: var(--gold);
+      border-color: var(--gold)
+    }
+
+    .tl li.cur .dot {
+      border-color: var(--gold);
+      animation: pulse 1.8s infinite
+    }
+
+    .tl li.cur .dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold)
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(194, 166, 112, .5)
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(194, 166, 112, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(194, 166, 112, 0)
+      }
+    }
+
+    .tl b {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: rgba(243, 237, 224, .45)
+    }
+
+    .tl li.done b,
+    .tl li.cur b {
+      color: var(--ink)
+    }
+
+    .tl span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--mute)
+    }
+
+    .tl li:not(.done):not(.cur) span {
+      display: none
+    }
+
+    .tl time {
+      font-size: 12px;
+      color: var(--mute);
+      white-space: nowrap;
+      padding-top: 2px
+    }
+
+    .ochip {
+      position: fixed;
+      left: var(--pad);
+      bottom: 22px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px 10px 14px;
+      border-radius: 26px;
+      background: rgba(16, 12, 8, .86);
+      border: 1px solid rgba(194, 166, 112, .35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 12.5px;
+      transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .4s
+    }
+
+    .ochip[hidden] {
+      display: flex;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none
+    }
+
+    .ochip:hover {
+      border-color: var(--gold)
+    }
+
+    .ochip i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.8s infinite
+    }
+
+    .ochip b {
+      font-weight: 600
+    }
+
+    @media(max-width:600px) {
+
+      .dh,
+      .st4,
+      .dbody,
+      .dfoot {
+        padding-left: 20px;
+        padding-right: 20px
+      }
+
+      .adds,
+      .chips {
+        grid-template-columns: 1fr
+      }
+
+      .ck {
+        grid-template-columns: 1fr
+      }
+
+      .li {
+        grid-template-columns: 64px 1fr auto;
+        gap: 14px
+      }
+
+      .li .th {
+        width: 64px;
+        height: 64px
+      }
+
+      .ochip {
+        left: 16px;
+        bottom: 16px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .cue i {
+        animation: none
+      }
+
+      .pane {
+        animation: none
+      }
+
+      .tl li.cur .dot,
+      .ochip i {
+        animation: none
+      }
+
+      * {
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+</head>
+
+<body class="loading">
+
+  <div id="loader" aria-live="polite">
+    <div class="ld">
+      <div class="logo">CO</div>
+      <div class="bar"><i></i></div>
+      <div class="pct mont">Firing the grill <span>0</span>%</div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Cave Ostara, home">CO</a>
+    <span class="div"></span>
+    <span class="brand mont">Cave Ostara | Boucherie</span>
+    <nav class="links mont" aria-label="Main">
+      <a href="#film">The Ribeye</a>
+      <a href="#cuts">Cuts</a>
+      <a href="#craft">Craft</a>
+      <a href="#done">Cooking</a>
+      <a href="#" id="trackLnk" hidden>Track order</a>
+    </nav>
+    <button class="pill mont" id="bagBtn" aria-label="Open your bag">Bag <span class="n" id="count">0</span></button>
+  </header>
+
+  <main id="top">
+    <!-- ===== scroll-driven film ===== -->
+    <section id="film" aria-label="The ribeye, from fire to plate">
+      <div class="stage" id="stage">
+        <canvas id="cv" role="img"
+          aria-label="A ribeye steak seared on a grill, carved, its slices bursting into the air with rosemary and garlic, then settling onto a slate board"></canvas>
+        <div class="shade"></div>
+
+        <div class="ch" id="c1">
+          <div class="wrap">
+            <div class="eyebrow mont" data-r>Cave Ostara · Dry-aged ribeye</div>
+            <h1 class="disp" data-r>Fire first.<br><span class="gold">Flavour</span> <span class="it">forever.</span>
+            </h1>
+            <p class="lead" data-r>A 600 g ribeye, aged forty-five days and seared over oak embers. Scroll to see what
+              you're getting, one layer at a time.</p>
+          </div>
+          <div class="cue mont" data-r>Scroll to carve<i></i></div>
+        </div>
+
+        <div class="ch" id="c2">
+          <div class="wrap">
+            <div class="eyebrow mont" data-r>01 — The Sear</div>
+            <h2 class="disp" data-r>Branded<br>by <span class="gold">oak</span><br><span class="it">&amp; ember.</span>
+            </h2>
+            <p class="lead" data-r>We sear hard and fast over live charcoal and oak. That builds a deep, caramelised
+              diamond crust and keeps the juice inside the steak.</p>
+            <div class="temp" data-r><b class="gold">400°C</b><span class="mont">grill-bar heat</span></div>
+          </div>
+        </div>
+
+        <div class="ch" id="c3">
+          <div class="wrap">
+            <div class="eyebrow mont" data-r>02 — The Anatomy</div>
+            <h2 class="disp" data-r>Every layer,<br><span class="it gold">laid bare.</span></h2>
+          </div>
+          <div class="co co1" data-r><i></i>
+            <div><b>The crust</b><span>A dark, crackling sear with a smoky, beefy bite</span></div>
+          </div>
+          <div class="co co2" data-r><i></i>
+            <div><b>The fat cap</b><span>Rendered slowly until it tastes like butter</span></div>
+          </div>
+          <div class="co co3" data-r><i></i>
+            <div><b>The centre</b><span>Rosy pink edge to edge, rested at 54°C</span></div>
+          </div>
+          <div class="co co4" data-r><i></i>
+            <div><b>The aromatics</b><span>Fresh rosemary, garlic, flaked salt and pink pepper</span></div>
+          </div>
+        </div>
+
+        <div class="ch" id="c4">
+          <div class="wrap">
+            <div class="eyebrow mont" data-r>03 — The Marbling</div>
+            <h2 class="disp" data-r>Marbling<br>that <span class="it gold">melts.</span></h2>
+            <p class="lead" data-r>Fine threads of fat run through every slice. They melt as the steak cooks and baste
+              it from the inside, so each bite stays tender and rich.</p>
+            <div class="stats" data-r>
+              <div><b>45</b><span class="mont">Days dry-aged</span></div>
+              <div><b>6+</b><span class="mont">Marble score</span></div>
+              <div><b>100%</b><span class="mont">Grass-fed</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ch" id="c5">
+          <div class="wrap t">
+            <div class="eyebrow mont" data-r>04 — The Plate</div>
+            <h2 class="disp" data-r>Rested. Carved.<br><span class="it gold">Served on stone.</span></h2>
+          </div>
+          <div class="wrap buy pa" data-r>
+            <div class="nm"><b>Dry-Aged Ribeye</b><span class="mont">600 g · 45 days · serves 2</span></div>
+            <div class="sep"></div>
+            <div class="pr">$48</div>
+            <button class="btn solid" data-add="ribeye">Add to order</button>
+          </div>
+        </div>
+
+        <nav class="rail mont" aria-label="Chapters">
+          <a href="#" data-ch="0"><em>Fire</em>01</a>
+          <a href="#" data-ch="1"><em>Sear</em>02</a>
+          <a href="#" data-ch="2"><em>Anatomy</em>03</a>
+          <a href="#" data-ch="3"><em>Marbling</em>04</a>
+          <a href="#" data-ch="4"><em>Plate</em>05</a>
+        </nav>
+        <div class="prog" id="prog"></div>
+      </div>
+    </section>
+
+    <!-- ===== cuts ===== -->
+    <section class="blk" id="cuts">
+      <div class="head">
+        <div data-up>
+          <div class="eyebrow mont">The counter</div>
+          <h2 class="disp">Choose<br>your <span class="it gold">cut.</span></h2>
+        </div>
+        <p class="lead" data-up>Every cut is hand-trimmed to order, vacuum-sealed, and sent out chilled. Cook it
+          tonight, or freeze it for the weekend.</p>
+      </div>
+      <div class="grid">
+        <article class="card" data-up>
+          <div class="ph"><img src="assets/frames/f330.jpg" alt="Seared ribeye on a slate board with rosemary"
+              loading="lazy"></div>
+          <span class="tg mont">Bestseller</span>
+          <div class="bd">
+            <div class="meta mont">600 g · 45-day dry-age</div>
+            <h3>Dry-Aged Ribeye</h3>
+            <p>The cut from the film. Heavy marbling, a full fat cap, and a deep, nutty flavour you only get from long
+              ageing.</p>
+            <div class="ft">
+              <div class="pr">$48</div><button class="btn solid" data-add="ribeye">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-up>
+          <div class="ph"><img src="assets/steak-sliced.png" alt="A grilled ribeye carved into thick slices"
+              loading="lazy"></div>
+          <span class="tg mont">For two</span>
+          <div class="bd">
+            <div class="meta mont">2 × 400 g · carved board</div>
+            <h3>The Carving Board</h3>
+            <p>Two thick-cut ribeyes, plus rosemary, garlic and flaked salt. Everything you need for a steak night in
+              one box.</p>
+            <div class="ft">
+              <div class="pr">$86</div><button class="btn solid" data-add="board">Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-up>
+          <div class="ph"><img src="assets/frames/f012.jpg" alt="Ribeye searing on a charcoal grill with flames"
+              loading="lazy"></div>
+          <span class="tg mont">Grill master</span>
+          <div class="bd">
+            <div class="meta mont">4 steaks · oak chunks · salt</div>
+            <h3>The Ember Box</h3>
+            <p>Four ribeyes, a bag of seasoned oak and our smoked salt. Made for a backyard grill and a long evening.
+            </p>
+            <div class="ft">
+              <div class="pr">$169</div><button class="btn solid" data-add="ember">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== craft ===== -->
+    <section class="blk" id="craft">
+      <div class="head">
+        <div data-up>
+          <div class="eyebrow mont">The craft</div>
+          <h2 class="disp">Time is the<br><span class="it gold">secret ingredient.</span></h2>
+        </div>
+        <p class="lead" data-up>There are no shortcuts here: good cattle, a cold dark cellar, and the patience to wait
+          for it.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-up>
+          <div class="no mont">Step 01</div><b class="gold">01</b>
+          <h3>Sourced</h3>
+          <p>Grass-fed cattle from small family farms we visit ourselves. We can trace every animal.</p>
+        </div>
+        <div class="step" data-up>
+          <div class="no mont">Step 02</div><b class="gold">45</b>
+          <h3>Days in the cave</h3>
+          <p>Aged on the bone in a salt-lined cellar at 2°C. Moisture leaves, flavour concentrates, and the meat turns
+            tender.</p>
+        </div>
+        <div class="step" data-up>
+          <div class="no mont">Step 03</div><b class="gold">24h</b>
+          <h3>To your door</h3>
+          <p>Cut the morning it ships, packed cold, and on your counter within a day.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== doneness ===== -->
+    <section class="blk" id="done">
+      <div class="dn">
+        <div data-up>
+          <div class="eyebrow mont">At home</div>
+          <h2 class="disp">Cook it<br><span class="it gold">your way.</span></h2>
+          <p class="lead">Pick how you like it. Here's the internal temperature to pull it at and roughly how long to
+            sear each side, for a 4 cm ribeye over high heat.</p>
+          <div class="tabs" role="group" aria-label="Doneness">
+            <button data-d="0">Rare</button>
+            <button data-d="1" aria-pressed="true">Medium-rare</button>
+            <button data-d="2">Medium</button>
+            <button data-d="3">Medium-well</button>
+          </div>
+          <div class="dinfo">
+            <div><b class="gold" id="dT">54°C</b><span class="mont">Pull temperature</span></div>
+            <div><b id="dM">4 min</b><span class="mont">Each side</span></div>
+            <div><b>8 min</b><span class="mont">Rest</span></div>
+          </div>
+          <p class="dnote" id="dN"></p>
+        </div>
+        <div data-up>
+          <div class="slice" id="slice"><img src="assets/frames/f290.jpg" alt="Close-up of the ribeye's pink cut face"
+              loading="lazy"><span class="lbl mont" id="dL">Medium-rare</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== order ===== -->
+    <section class="blk" id="order">
+      <div class="bgimg" id="orderBg"></div>
+      <div class="in">
+        <div class="eyebrow mont" data-up>Reserve yours</div>
+        <h2 class="disp" data-up>Taste what<br><span class="it gold">time creates.</span></h2>
+        <p class="lead" data-up>We cut a limited number of steaks from each batch. Reserve yours now and we'll have it
+          ready on the day you choose.</p>
+        <form id="form" data-up>
+          <label><span>Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label><span>Cut</span><select name="cut">
+              <option value="ribeye">Dry-Aged Ribeye</option>
+              <option value="board">The Carving Board</option>
+              <option value="ember">The Ember Box</option>
+            </select></label>
+          <label><span>Qty</span><input name="qty" type="number" min="1" max="20" value="2"></label>
+          <label><span>Delivery</span><input name="date" type="date" required></label>
+          <button class="btn solid" type="submit">Add to bag</button>
+        </form>
+        <p class="fine" data-up>Free delivery over $120 · Packed chilled · Pay at your door</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><span class="logo">CO</span>Cave Ostara Boucherie — aged in dark &amp; quiet.<br>© 2026 Cave Ostara. All rights
+      reserved.</div>
+    <nav class="mont" aria-label="Footer"><a href="#film">The Ribeye</a><a href="#cuts">Cuts</a><a
+        href="#craft">Craft</a><a href="#order">Order</a></nav>
+  </footer>
+
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+    <div class="dh">
+      <div>
+        <div class="eyebrow mont" id="dEye">Cave Ostara</div>
+        <h2 class="disp" id="dTitle">Your bag</h2>
+      </div>
+      <button class="x" id="dClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14"
+          stroke="currentColor" stroke-width="1.6">
+          <path d="M1 1l12 12M13 1L1 13" />
+        </svg></button>
+    </div>
+    <ol class="st4 mont" id="st4">
+      <li>Bag</li>
+      <li>Delivery</li>
+      <li>Payment</li>
+      <li>Tracking</li>
+    </ol>
+    <div class="dbody" id="dBody"></div>
+    <div class="dfoot" id="dFoot"></div>
+  </aside>
+  <button class="ochip" id="ochip" hidden><i></i><span></span></button>
+  <div class="toast" id="toast" role="status"><i><svg width="11" height="9" viewBox="0 0 11 9" fill="none"
+        stroke="#140f07" stroke-width="2">
+        <path d="M1 4.5l3 3 6-6" />
+      </svg></i><span></span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      scrollTo(0, 0);
+      const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ================= frames ================= */
+      const N = 362;
+      const small = innerWidth < 900 || navigator.connection?.saveData;
+      const DIR = small ? 'assets/frames-sm/' : 'assets/frames/';
+      const src = i => DIR + 'f' + String(i + 1).padStart(3, '0') + '.jpg';
+      const imgs = new Array(N);
+
+      /* load coarse-to-fine so scrubbing works before every frame has arrived */
+      const queue = [], seen = new Set();
+      for (const s of [12, 6, 3, 1]) for (let i = 0; i < N; i += s)if (!seen.has(i)) { seen.add(i); queue.push(i) }
+      if (!seen.has(N - 1)) queue.splice(1, 0, N - 1);
+      const COARSE = queue.findIndex((_, k) => k > 0 && queue[k] % 3 !== 0 && queue[k] !== N - 1); // first stride-1 frame
+      const gate = COARSE > 0 ? COARSE : queue.length;
+      let loaded = 0, started = false, next = 0;
+      const bar = $('.ld .bar i'), pct = $('.ld .pct span');
+      function loadOne() {
+        if (next >= queue.length) return;
+        const i = queue[next++], im = new Image();
+        im.decoding = 'async';
+        im.onload = im.onerror = () => {
+          if (im.naturalWidth) imgs[i] = im;
+          loaded++;
+          if (!started) { const p = Math.min(1, loaded / gate); bar.style.transform = `scaleX(${p})`; pct.textContent = Math.round(p * 100); if (loaded >= gate) start() }
+          if (i === Math.round(state.f) || !started) draw(true);
+          loadOne();
+        };
+        im.src = src(i);
+      }
+      for (let k = 0; k < 6; k++)loadOne();
+      setTimeout(() => { if (!started && imgs[0]) start() }, 12000); // never trap the visitor behind a slow connection
+
+      function nearest(i) {
+        if (imgs[i]) return imgs[i];
+        for (let d = 1; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d] }
+        return null;
+      }
+
+      /* ================= canvas ================= */
+      const cv = $('#cv'), g = cv.getContext('2d'), stage = $('#stage');
+      const state = { f: 0 };
+      let last = -1, lastImg = null;
+      function resize() {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        cv.width = Math.round(stage.clientWidth * d); cv.height = Math.round(stage.clientHeight * d);
+        draw(true);
+      }
+      function draw(force) {
+        const i = Math.max(0, Math.min(N - 1, Math.round(state.f))), im = nearest(i);
+        if (!im || (!force && i === last && im === lastImg)) return;
+        last = i; lastImg = im;
+        const W = cv.width, H = cv.height, iw = im.naturalWidth, ih = im.naturalHeight, port = W / H < 1.05;
+        const s = port ? Math.max(W / iw, H * .6 / ih) : Math.max(W / iw, H / ih);
+        const dw = iw * s, dh = ih * s, x = (W - dw) / 2, y = port ? H * .44 - dh / 2 : (H - dh) / 2;
+        g.fillStyle = '#0b0805'; g.fillRect(0, 0, W, H);
+        g.drawImage(im, x, y, dw, dh);
+        if (port) { /* melt the frame's top and bottom edges into the page */
+          const f = dh * .22;
+          let gr = g.createLinearGradient(0, y, 0, y + f); gr.addColorStop(0, '#0b0805'); gr.addColorStop(1, 'rgba(11,8,5,0)'); g.fillStyle = gr; g.fillRect(0, y - 1, W, f + 1);
+          gr = g.createLinearGradient(0, y + dh - f, 0, y + dh); gr.addColorStop(0, 'rgba(11,8,5,0)'); gr.addColorStop(1, '#0b0805'); g.fillStyle = gr; g.fillRect(0, y + dh - f, W, f + 1);
+        }
+      }
+      addEventListener('resize', () => { resize(); ScrollTrigger.refresh() });
+      resize();
+
+      /* ================= scroll timeline ================= */
+      const rail = $$('.rail a'), prog = $('#prog');
+      const CH = [0, .08, .27, .57, .77]; /* chapter starts, in scroll progress */
+      function onProg(p) {
+        prog.style.transform = `scaleX(${p})`;
+        let a = 0; CH.forEach((c, k) => { if (p >= c - .001) a = k });
+        rail.forEach((r, k) => r.classList.toggle('on', k === a));
+      }
+      let tl;
+      function build() {
+        tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#film', start: 'top top', end: 'bottom bottom', scrub: RM ? true : .5, onUpdate: s => onProg(s.progress) } });
+        tl.to(state, { f: N - 1, duration: 1, onUpdate: draw }, 0);
+
+        /* a slow camera move on top of the footage, for depth */
+        if (!RM) {
+          tl.fromTo(cv, { scale: 1.14 }, { scale: 1, duration: .26, ease: 'power1.out' }, 0)
+            .to(cv, { scale: 1.07, duration: .3, ease: 'sine.inOut' }, .27)
+            .to(cv, { scale: 1.02, duration: .2, ease: 'sine.inOut' }, .57)
+            .to(cv, { scale: 1.1, duration: .23, ease: 'sine.in' }, .77);
+        }
+
+        const kids = id => $$(`#${id} [data-r]`);
+        const IN = { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .035, stagger: .008, ease: 'power2.out' };
+        const OUT = { autoAlpha: 0, y: -40, filter: 'blur(6px)', duration: .03, stagger: .004, ease: 'power1.in' };
+        const show = (id, at) => tl.fromTo(kids(id), { autoAlpha: 0, y: 50, filter: 'blur(10px)' }, IN, at);
+        const hide = (id, at) => tl.to(kids(id), OUT, at);
+
+        hide('c1', .04);
+        show('c2', .09); hide('c2', .21);
+        show('c3', .29);
+        hide('c3', .52);
+        show('c4', .59); hide('c4', .72);
+        show('c5', .8);
+      }
+
+      /* ================= start ================= */
+      function start() {
+        if (started) return; started = true;
+        $('#loader').classList.add('done');
+        document.body.classList.remove('loading');
+        build();
+        /* hero intro */
+        gsap.fromTo('#c1 [data-r]', { autoAlpha: 0, y: 50, filter: 'blur(10px)' }, {
+          autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.3, stagger: .14, ease: 'power3.out', delay: .3,
+          onComplete() { tl.scrollTrigger.update() }
+        });
+        ScrollTrigger.refresh();
+      }
+
+      /* subtle 3D tilt that follows the pointer */
+      if (!RM && matchMedia('(pointer:fine)').matches) {
+        const rx = gsap.quickTo(cv, 'rotationX', { duration: 1.2, ease: 'power3' }), ry = gsap.quickTo(cv, 'rotationY', { duration: 1.2, ease: 'power3' });
+        stage.addEventListener('pointermove', e => { const b = stage.getBoundingClientRect(); ry(((e.clientX - b.left) / b.width - .5) * 5); rx(-((e.clientY - b.top) / b.height - .5) * 3.5) });
+        stage.addEventListener('pointerleave', () => { rx(0); ry(0) });
+      }
+
+      /* ================= step scrolling =================
+         One small wheel flick, swipe or arrow key glides to the next stop:
+         the five film chapters, then each section below. Sections taller
+         than the screen scroll normally until their edge is reached. */
+      const STOP = [0, .15, .42, .66, 1]; /* film chapter rest points, in film progress */
+      let stops = [], filmStops = 0;
+      function calcStops() {
+        const st = tl?.scrollTrigger; if (!st) return;
+        const max = ScrollTrigger.maxScroll(window);
+        const s = STOP.map(p => Math.round(st.start + (st.end - st.start) * p));
+        filmStops = s.length;
+        for (const id of ['cuts', 'craft', 'done', 'order']) s.push(Math.min(max, Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY)));
+        s.push(max);
+        stops = [...new Set(s)].sort((a, b) => a - b);
+      }
+      ScrollTrigger.addEventListener('refresh', calcStops);
+      let busy = false, cool = 0, tw = null;
+      function goTo(y) {
+        y = Math.max(0, Math.min(ScrollTrigger.maxScroll(window), y));
+        busy = true; tw?.kill();
+        const dist = Math.abs(y - scrollY) / innerHeight;
+        tw = gsap.to(window, {
+          scrollTo: { y, autoKill: false }, duration: RM ? .01 : Math.min(1.6, .75 + dist * .28), ease: 'power2.inOut',
+          onComplete() { busy = false; cool = performance.now() }
+        });
+      }
+      const tall = i => i >= filmStops - 1 && stops[i + 1] !== undefined && stops[i + 1] - stops[i] > innerHeight + 4;
+      function step(dir) {
+        if (!started || !stops.length) return true;
+        const y = scrollY, vh = innerHeight, E = 4;
+        let k = 0; stops.forEach((v, i) => { if (v <= y + E) k = i });
+        const a = stops[k], b = stops[k + 1];
+        /* tall sections are paged through in screen-sized jumps */
+        if (dir > 0) {
+          if (b === undefined) return true;
+          if (tall(k) && y + vh < b - E) { goTo(Math.min(b - vh, y + vh * .8)); return true }
+          goTo(b); return true;
+        }
+        if (y > a + E) { goTo(tall(k) ? Math.max(a, y - vh * .8) : a); return true }
+        if (k === 0) return true;
+        goTo(tall(k - 1) ? a - vh : stops[k - 1]); return true;
+      }
+      const dOpen = () => document.body.classList.contains('dopen');
+      addEventListener('wheel', e => {
+        if (e.ctrlKey || dOpen()) return;
+        const now = performance.now();
+        if (busy) { e.preventDefault(); return }
+        if (now - cool < 260) { cool = now; e.preventDefault(); return } /* swallow trackpad momentum */
+        if (Math.abs(e.deltaY) < 2) return;
+        if (step(Math.sign(e.deltaY))) e.preventDefault();
+      }, { passive: false });
+      let ty = null, tdec = null;
+      addEventListener('touchstart', e => { ty = e.touches[0].clientY; tdec = null }, { passive: true });
+      addEventListener('touchmove', e => {
+        if (ty === null || dOpen()) return;
+        if (busy) { e.preventDefault(); return }
+        const dy = ty - e.touches[0].clientY;
+        e.preventDefault();
+        if (tdec === null && Math.abs(dy) > 12) { tdec = 1; step(Math.sign(dy)) }
+      }, { passive: false });
+      addEventListener('touchend', () => { ty = null });
+      addEventListener('keydown', e => {
+        if (dOpen() || e.target.closest('input,select,textarea')) return;
+        if (e.key === ' ' && e.target.closest('button,a')) return;
+        const d = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1, Home: -9, End: 9 }[e.key];
+        if (!d) return;
+        if (busy) { e.preventDefault(); return }
+        if (Math.abs(d) === 9) { e.preventDefault(); goTo(d < 0 ? 0 : ScrollTrigger.maxScroll(window)); return }
+        if (step(d)) e.preventDefault();
+      });
+
+      /* chapter rail + in-page links glide to their stop */
+      rail.forEach((r, k) => r.addEventListener('click', e => { e.preventDefault(); if (stops.length) goTo(stops[k]) }));
+      $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+        if (!el || !started) return;
+        e.preventDefault();
+        goTo(id === 'top' || id === 'film' ? 0 : el.getBoundingClientRect().top + scrollY);
+      }));
+
+      /* nav turns solid once past the film */
+      ScrollTrigger.create({ trigger: '#cuts', start: 'top 80px', end: 'max', toggleClass: { targets: '#nav', className: 'solid' } });
+
+      /* section reveals */
+      gsap.utils.toArray('[data-up]').forEach(el => {
+        gsap.from(el, { y: 60, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+      gsap.utils.toArray('.step b').forEach(el => {
+        const end = parseInt(el.textContent), suf = el.textContent.replace(/\d+/, ''), o = { v: 0 };
+        gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => el.textContent = String(Math.round(o.v)).padStart(end < 10 ? 2 : 1, '0') + suf });
+      });
+      if (!RM) gsap.to('#orderBg', { scale: 1, yPercent: -6, ease: 'none', scrollTrigger: { trigger: '#order', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+      /* ================= bag, checkout & delivery ================= */
+      /* ORDER_ENDPOINT: your backend URL. Each order is POSTed to it as JSON.
+         While it is empty, orders are kept in this browser only.
+         DEMO_TRACKING moves an order through each delivery stage every 25 s so the
+         tracking screen can be previewed. Set it to false once real statuses come
+         from the shop (save them as order.stage / order.times). */
+      const ORDER_ENDPOINT = '';
+      const DEMO_TRACKING = true, STAGE_MS = 25000;
+      const SHOP_PHONE = '+1 555 010 2040'; /* placeholder: put the shop's real number here */
+      const FREE_AT = 120, FEE = 9;
+      const MENU = {
+        ribeye: { name: 'Dry-Aged Ribeye', meta: '600 g · 45-day dry-age', price: 48, img: 'assets/frames-sm/f330.jpg' },
+        board: { name: 'The Carving Board', meta: '2 × 400 g · carved board', price: 86, img: 'assets/steak-sliced.png' },
+        ember: { name: 'The Ember Box', meta: '4 steaks · oak · smoked salt', price: 169, img: 'assets/frames-sm/f012.jpg' },
+        salt: { name: 'Oak-Smoked Salt', meta: 'Flaked · 100 g', price: 6, add: 'Finish every slice' },
+        herbs: { name: 'Rosemary & Garlic', meta: 'Fresh bundle', price: 4, add: 'For basting' },
+        butter: { name: 'Beef-Fat Butter', meta: 'Whipped · 150 g', price: 9, add: 'Melt over the top' }
+      };
+      const SLOTS = { am: '9:00 – 12:00', mid: '12:00 – 16:00', pm: '16:00 – 20:00' };
+      const PAY = { card: 'Card at the door', cash: 'Cash at the door' };
+      const STAGES = [
+        { k: 'Order received', d: "We've got your order and we're confirming it now." },
+        { k: 'Hand-cut', d: 'Your butcher is cutting and trimming your steaks to order.' },
+        { k: 'Packed chilled', d: 'Vacuum-sealed and boxed with ice packs to stay cold.' },
+        { k: 'Out for delivery', d: "Your courier is on the way. They'll call when they're close." },
+        { k: 'Delivered', d: 'Enjoy. Let the steak sit at room temperature for 30 minutes before you cook it.' }
+      ];
+      const money = n => '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+      const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+      const fmtTime = t => new Date(t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+      const ymd = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
+      const TOMORROW = ymd(Date.now() + 864e5), LAST = ymd(Date.now() + 14 * 864e5);
+
+      let bag = LS.get('co_bag', {}), order = LS.get('co_order', null), cust = LS.get('co_cust', {}), pay = 'card', pane = 'cart';
+      for (const k in bag) if (!MENU[k] || !(bag[k] > 0)) delete bag[k];
+
+      const cEl = $('#count'), toast = $('#toast'); let tt;
+      function say(msg) { toast.querySelector('span').textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3400) }
+      const nItems = () => Object.values(bag).reduce((a, b) => a + b, 0);
+      function totals(b = bag) { const sub = Object.entries(b).reduce((a, [id, q]) => a + MENU[id].price * q, 0); const fee = sub === 0 || sub >= FREE_AT ? 0 : FEE; return { sub, fee, total: sub + fee } }
+      function syncCount(pop) {
+        cEl.textContent = nItems();
+        if (pop) { cEl.classList.remove('bump'); void cEl.offsetWidth; cEl.classList.add('bump'); setTimeout(() => cEl.classList.remove('bump'), 350) }
+      }
+      function saveBag(pop) { LS.set('co_bag', bag); syncCount(pop); if (dOpen() && pane === 'cart') render() }
+      function addItem(id, q = 1) { bag[id] = (bag[id] || 0) + q; saveBag(true) }
+
+      $$('[data-add]').forEach(b => b.addEventListener('click', () => { addItem(b.dataset.add); say(`${MENU[b.dataset.add].name} added to your bag.`) }));
+      const form = $('#form'), date = form.date;
+      date.min = TOMORROW; date.max = LAST; date.value = TOMORROW;
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = Math.max(1, Math.min(20, +form.qty.value || 1));
+        cust = { ...cust, name: form.name.value.trim(), date: date.value }; LS.set('co_cust', cust);
+        addItem(form.cut.value, q);
+        openDrawer('cart');
+      });
+
+      /* ---------- drawer ---------- */
+      const drawer = $('#drawer'), dBody = $('#dBody'), dFoot = $('#dFoot'), st4 = $$('#st4 li');
+      const STEPS = ['cart', 'delivery', 'pay', 'track'];
+      let lastFocus = null, ticker = null;
+      function openDrawer(p) {
+        lastFocus = document.activeElement;
+        document.body.classList.add('dopen'); drawer.setAttribute('aria-hidden', 'false');
+        show(p); syncTrack(); setTimeout(() => $('#dClose').focus(), 80);
+      }
+      function closeDrawer() {
+        document.body.classList.remove('dopen'); drawer.setAttribute('aria-hidden', 'true');
+        clearInterval(ticker); syncTrack(); lastFocus?.focus?.();
+      }
+      function show(p) {
+        pane = p; dBody.scrollTop = 0; render();
+        clearInterval(ticker);
+        if (p === 'track') ticker = setInterval(() => { if (String(stageOf(order)) !== dBody.dataset.s) render() }, 1000);
+      }
+      function render() {
+        const k = STEPS.indexOf(pane), placed = pane === 'track';
+        st4.forEach((li, j) => {
+          li.className = j < k ? 'done' : j === k ? 'on' : '';
+          if (j < k && !placed) li.dataset.go = STEPS[j]; else delete li.dataset.go
+        });
+        const T = {
+          cart: ['Your bag', 'Cave Ostara'], delivery: ['Delivery', 'Step 2 of 3'], pay: ['Review & pay', 'Step 3 of 3'],
+          track: [order && stageOf(order) >= 4 ? 'Delivered' : 'On its way', 'Order ' + (order?.id || '')]
+        }[pane];
+        $('#dTitle').textContent = T[0]; $('#dEye').textContent = T[1];
+        ({ cart: rCart, delivery: rDelivery, pay: rPay, track: rTrack })[pane]();
+      }
+
+      /* step 1: bag */
+      function lineHTML(id, q) {
+        const m = MENU[id]; return `<div class="li">
+  ${m.img ? `<img class="th" src="${m.img}" alt="">` : `<div class="th ic">${m.name[0]}</div>`}
+  <div><b>${m.name}</b><small class="mont">${m.meta}</small>
+    <div class="qty"><button data-dec="${id}" aria-label="One fewer ${m.name}">−</button><span>${q}</span><button data-inc="${id}" aria-label="One more ${m.name}">+</button></div></div>
+  <div class="pp"><div>${money(m.price * q)}</div><button class="mont" data-rm="${id}">Remove</button></div></div>`
+      }
+      function rCart() {
+        const ids = Object.keys(bag), t = totals();
+        if (!ids.length) {
+          dBody.innerHTML = `<div class="pane empty"><div class="logo">CO</div><p>Your bag is empty. Start with the ribeye from the film, or browse the counter.</p>
+      <button class="btn solid" data-quick="ribeye">Add the ribeye · $48</button><br><br><button class="btn ghost" data-browse>Browse cuts</button></div>`;
+          dFoot.innerHTML = `<div class="row"><span>Free delivery on orders over ${money(FREE_AT)}</span></div>`;
+          return;
+        }
+        const addons = ['salt', 'herbs', 'butter'].filter(a => !bag[a]);
+        dBody.innerHTML = `<div class="pane">${ids.map(id => lineHTML(id, bag[id])).join('')}
+    ${addons.length ? `<div class="sub-h mont">Complete the board</div><div class="adds">${addons.map(a => `<button class="add" data-quick="${a}"><b>${MENU[a].name}</b><span>${MENU[a].add}</span><em class="mont">+ ${money(MENU[a].price)}</em></button>`).join('')}</div>` : ''}</div>`;
+        const left = FREE_AT - t.sub, n = nItems();
+        dFoot.innerHTML = `<div class="meter" style="--w:${Math.min(100, t.sub / FREE_AT * 100)}%">${left > 0 ? `Add <strong>${money(left)}</strong> more for free delivery` : '<strong>Free delivery</strong> unlocked'}<i></i></div>
+    <div class="row"><span>Subtotal · ${n} item${n > 1 ? 's' : ''}</span><span>${money(t.sub)}</span></div>
+    <div class="row"><span>Chilled delivery</span><span>${t.fee ? money(t.fee) : 'Free'}</span></div>
+    <div class="row tot"><span>Total</span><b>${money(t.total)}</b></div>
+    <div class="acts"><button class="btn solid" data-go="delivery">Checkout</button></div>`;
+      }
+
+      /* step 2: delivery details */
+      function rDelivery() {
+        if (!nItems()) return show('cart');
+        const c = cust, d = c.date && c.date >= TOMORROW && c.date <= LAST ? c.date : TOMORROW, sl = SLOTS[c.slot] ? c.slot : 'mid';
+        dBody.innerHTML = `<form class="pane" id="fDel" novalidate>
+    <div class="sub-h mont" style="margin-top:12px">Who's receiving it</div>
+    <div class="ck">
+      <label class="w"><span>Full name</span><input name="name" required autocomplete="name" value="${esc(c.name)}" placeholder="Your name"></label>
+      <label><span>Phone</span><input name="phone" type="tel" required autocomplete="tel" pattern="\\+?[0-9 ]{7,}" value="${esc(c.phone)}" placeholder="For the courier"></label>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email" value="${esc(c.email)}" placeholder="For your receipt"></label>
+    </div>
+    <div class="sub-h mont">Where to</div>
+    <div class="ck">
+      <label class="w"><span>Street address</span><input name="addr" required autocomplete="street-address" value="${esc(c.addr)}" placeholder="House number and street"></label>
+      <label><span>Apartment, gate, floor</span><input name="apt" autocomplete="address-line2" value="${esc(c.apt)}" placeholder="Optional"></label>
+      <label><span>City</span><input name="city" required autocomplete="address-level2" value="${esc(c.city)}" placeholder="City"></label>
+    </div>
+    <div class="sub-h mont">When</div>
+    <div class="ck"><label class="w"><span>Delivery date</span><input name="date" type="date" required min="${TOMORROW}" max="${LAST}" value="${d}"></label></div>
+    <div class="chips" role="radiogroup" aria-label="Delivery time">${Object.entries(SLOTS).map(([k, v], i) => `<label class="opt"><input type="radio" name="slot" value="${k}" ${k === sl ? 'checked' : ''}><div><b>${['Morning', 'Afternoon', 'Evening'][i]}</b><span>${v}</span></div></label>`).join('')}</div>
+    <div class="ck" style="margin-top:10px"><label class="w"><span>Notes for the courier</span><textarea name="notes" placeholder="Gate code, where to leave it, when to call…">${esc(c.notes)}</textarea></label></div>
+    <p class="note">Your steaks travel in an insulated box with ice packs and stay cold for up to 24 hours. If nobody's home, the courier will call before leaving it anywhere.</p>
+  </form>`;
+        dBody.querySelector('#fDel').addEventListener('submit', e => { e.preventDefault(); if (saveDelivery(true)) show('pay') });
+        dFoot.innerHTML = `<div class="row tot flat"><span>Total</span><b>${money(totals().total)}</b></div>
+    <div class="acts"><button class="btn ghost" data-go="cart">Back</button><button class="btn solid" data-next>Continue to payment</button></div>`;
+      }
+      function saveDelivery(check) {
+        const f = $('#fDel'); if (!f) return true;
+        for (const el of f.elements) if (el.value && el.type !== 'radio') el.value = el.value.trim();
+        cust = { ...cust, ...Object.fromEntries(new FormData(f)) }; LS.set('co_cust', cust);
+        if (check && !f.checkValidity()) { f.reportValidity(); return false }
+        return true;
+      }
+
+      /* step 3: payment + review */
+      function rPay() {
+        if (!nItems()) return show('cart');
+        const t = totals(), c = cust;
+        dBody.innerHTML = `<div class="pane">
+    <div class="sub-h mont" style="margin-top:12px">How you'll pay</div>
+    <div class="pms" role="radiogroup" aria-label="Payment method">
+      <label class="opt"><input type="radio" name="pay" value="card" ${pay === 'card' ? 'checked' : ''}><div><div><b>Card at the door</b><span>Your courier brings a card reader. Tap, chip or phone.</span></div></div></label>
+      <label class="opt"><input type="radio" name="pay" value="cash" ${pay === 'cash' ? 'checked' : ''}><div><div><b>Cash at the door</b><span>Please have ${money(t.total)} ready. Couriers carry little change.</span></div></div></label>
+      <label class="opt"><input type="radio" name="pay" value="online" disabled><div><div><b>Pay online</b><span>Card and wallet payments online.</span></div><span class="tg2 mont">Soon</span></div></label>
+    </div>
+    <div class="sub-h mont">Your order</div>
+    <div class="box"><div class="hd mont">Items <button class="mont" data-go="cart">Edit</button></div>
+      ${Object.entries(bag).map(([id, q]) => `<div class="it2"><span>${q} × ${MENU[id].name}</span><span>${money(MENU[id].price * q)}</span></div>`).join('')}</div>
+    <div class="box"><div class="hd mont">Delivering to <button class="mont" data-go="delivery">Edit</button></div>
+      <p>${esc(c.name)} · ${esc(c.phone)}<br>${esc(c.addr)}${c.apt ? ', ' + esc(c.apt) : ''}, ${esc(c.city)}<br><span style="color:var(--gold)">${fmtDate(c.date)}, ${SLOTS[c.slot]}</span></p></div>
+    <div style="margin-top:18px">
+      <div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+      <div class="row"><span>Chilled delivery</span><span>${t.fee ? money(t.fee) : 'Free'}</span></div>
+    </div>
+    <p class="note">You only pay when the box is in your hands. A receipt goes to ${esc(c.email)}.</p>
+  </div>`;
+        dFoot.innerHTML = `<div class="row tot flat"><span>To pay at delivery</span><b>${money(t.total)}</b></div>
+    <div class="acts"><button class="btn ghost" data-go="delivery">Back</button><button class="btn solid" data-place>Place order · ${money(t.total)}</button></div>`;
+        dBody.querySelectorAll('[name=pay]').forEach(r => r.addEventListener('change', () => pay = r.value));
+      }
+      async function place(btn) {
+        if (!nItems()) return show('cart');
+        const t = totals(), now = Date.now();
+        const o = {
+          id: 'CO-' + now.toString(36).slice(-6).toUpperCase(), placed: now,
+          items: Object.entries(bag).map(([id, q]) => ({ id, name: MENU[id].name, price: MENU[id].price, qty: q })),
+          customer: { name: cust.name, phone: cust.phone, email: cust.email },
+          delivery: { address: cust.addr, apt: cust.apt || '', city: cust.city, date: cust.date, slot: cust.slot, window: SLOTS[cust.slot], notes: cust.notes || '' },
+          payment: pay, subtotal: t.sub, deliveryFee: t.fee, total: t.total
+        };
+        btn.disabled = true; btn.textContent = 'Placing your order…';
+        if (ORDER_ENDPOINT) {
+          try { const r = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); if (!r.ok) throw new Error(r.status) }
+          catch (err) { btn.disabled = false; btn.textContent = `Place order · ${money(t.total)}`; say(`We couldn't place your order. Please try again, or call ${SHOP_PHONE}.`); return }
+        } else await new Promise(r => setTimeout(r, 700));
+        order = o; LS.set('co_order', o); bag = {}; saveBag();
+        show('track'); syncTrack(); say(`Order ${o.id} placed. Thank you, ${(cust.name || '').split(' ')[0]}.`);
+      }
+
+      /* step 4: tracking until delivery */
+      function stageOf(o) {
+        if (!o) return 0;
+        if (Number.isInteger(o.stage)) return o.stage; /* a status from the shop wins */
+        return DEMO_TRACKING ? Math.min(4, Math.floor((Date.now() - o.placed) / STAGE_MS)) : 0;
+      }
+      function rTrack() {
+        const o = order; if (!o) return show('cart');
+        const s = stageOf(o); dBody.dataset.s = s;
+        const at = i => o.times?.[i] ?? (DEMO_TRACKING ? o.placed + i * STAGE_MS : i === 0 ? o.placed : null);
+        const head = s >= 4 ? ['Delivered', `Delivered at ${fmtTime(at(4))}. Enjoy every slice.`]
+          : s === 3 ? ['Arriving soon', `Your courier is on the way. Expected ${o.delivery.window}.`]
+            : ['Arriving ' + fmtDate(o.delivery.date).split(',')[0], `${fmtDate(o.delivery.date)}, between ${o.delivery.window}.`];
+        const done = i => i < s || s === 4;
+        dBody.innerHTML = `<div class="pane">
+    <div class="hero2"><div class="on2 mont">${STAGES[s].k}</div><h3>${head[0]}</h3><p>${head[1]}</p><div class="bar2"><i style="width:${(s + 1) / 5 * 100}%"></i></div></div>
+    <ol class="tl">${STAGES.map((g, i) => `<li class="${done(i) ? 'done' : i === s ? 'cur' : ''}"><div class="dot">${done(i) ? '<svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#140f07" stroke-width="2"><path d="M1 4.5l3 3 6-6"/></svg>' : ''}</div><div><b>${g.k}</b><span>${g.d}</span></div><time>${i <= s && at(i) ? fmtTime(at(i)) : ''}</time></li>`).join('')}</ol>
+    <div class="box"><div class="hd mont">Delivering to</div><p>${esc(o.customer.name)} · ${esc(o.customer.phone)}<br>${esc(o.delivery.address)}${o.delivery.apt ? ', ' + esc(o.delivery.apt) : ''}, ${esc(o.delivery.city)}${o.delivery.notes ? `<br><span style="color:var(--mute)">“${esc(o.delivery.notes)}”</span>` : ''}</p></div>
+    <div class="box"><div class="hd mont">Order ${o.id}</div>
+      ${o.items.map(it => `<div class="it2"><span>${it.qty} × ${esc(it.name)}</span><span>${money(it.price * it.qty)}</span></div>`).join('')}
+      <div class="it2" style="color:var(--mute)"><span>Chilled delivery</span><span>${o.deliveryFee ? money(o.deliveryFee) : 'Free'}</span></div>
+      <div class="it2" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-weight:600"><span>${s >= 4 ? 'Paid' : 'To pay'} · ${PAY[o.payment]}</span><span>${money(o.total)}</span></div></div>
+    <p class="note">Questions about your delivery? Call <a href="tel:${SHOP_PHONE.replace(/\s/g, '')}" style="color:var(--gold)">${SHOP_PHONE}</a> and give your order number.</p>
+  </div>`;
+        dFoot.innerHTML = `<div class="acts"><button class="btn ghost" data-receipt>Receipt</button>${s >= 4 ? '<button class="btn solid" data-again>Order again</button>' : '<button class="btn solid" data-close>Keep browsing</button>'}</div>`;
+      }
+      function receipt() {
+        const o = order, w = window.open('', '_blank', 'width=620,height=760');
+        if (!w) return say('Allow pop-ups to see your receipt.');
+        w.document.write(`<!DOCTYPE html><title>Receipt ${o.id}</title><style>body{font:14px/1.6 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 20px;color:#1a140c}h1{font:600 28px Georgia,serif;margin:0}td{padding:6px 0}td:last-child{text-align:right}table{width:100%;border-collapse:collapse;margin:20px 0}tr.t td{border-top:1px solid #ccc;font-weight:700;padding-top:12px}.m{color:#776}</style>
+    <h1>Cave Ostara Boucherie</h1><p class="m">Order ${o.id} · ${new Date(o.placed).toLocaleString()}</p>
+    <table>${o.items.map(i => `<tr><td>${i.qty} × ${esc(i.name)}</td><td>${money(i.price * i.qty)}</td></tr>`).join('')}<tr><td>Chilled delivery</td><td>${o.deliveryFee ? money(o.deliveryFee) : 'Free'}</td></tr><tr class="t"><td>Total · ${PAY[o.payment]}</td><td>${money(o.total)}</td></tr></table>
+    <p><b>Deliver to</b><br>${esc(o.customer.name)} · ${esc(o.customer.phone)}<br>${esc(o.delivery.address)}${o.delivery.apt ? ', ' + esc(o.delivery.apt) : ''}, ${esc(o.delivery.city)}<br>${fmtDate(o.delivery.date)}, ${o.delivery.window}</p>
+    <script>print()<\/script>`);
+        w.document.close();
+      }
+
+      /* live-order chip + nav link */
+      const chip = $('#ochip'), trackLnk = $('#trackLnk');
+      function syncTrack() {
+        trackLnk.hidden = !order;
+        if (!order) { chip.hidden = true; return }
+        const s = stageOf(order);
+        chip.hidden = dOpen() || (s >= 4 && Date.now() - order.placed > STAGES.length * STAGE_MS + 60000);
+        chip.querySelector('span').innerHTML = `<b>${order.id}</b> · ${STAGES[s].k}`;
+      }
+      setInterval(syncTrack, 2000);
+      chip.addEventListener('click', () => openDrawer('track'));
+      trackLnk.addEventListener('click', e => { e.preventDefault(); openDrawer('track') });
+      $('#bagBtn').addEventListener('click', () => openDrawer(!nItems() && order && stageOf(order) < 4 ? 'track' : 'cart'));
+      $('#dClose').addEventListener('click', closeDrawer);
+      $('#scrim').addEventListener('click', closeDrawer);
+      addEventListener('keydown', e => {
+        if (!dOpen()) return;
+        if (e.key === 'Escape') { closeDrawer(); return }
+        if (e.key === 'Tab') { /* keep keyboard focus inside the drawer */
+          const f = [...drawer.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea,a[href]')].filter(x => x.offsetParent);
+          if (!f.length) return; const a = f[0], z = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() }
+          else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() }
+        }
+      });
+      drawer.addEventListener('click', e => {
+        const t = e.target.closest('button,li[data-go]'); if (!t) return;
+        const d = t.dataset;
+        if (d.inc) { bag[d.inc] = Math.min(20, bag[d.inc] + 1); saveBag(true) }
+        else if (d.dec) { if (--bag[d.dec] <= 0) delete bag[d.dec]; saveBag() }
+        else if (d.rm) { delete bag[d.rm]; saveBag() }
+        else if (d.quick) { addItem(d.quick) }
+        else if ('browse' in d) { closeDrawer(); goTo($('#cuts').getBoundingClientRect().top + scrollY) }
+        else if (d.go) { if (pane === 'delivery') saveDelivery(false); show(d.go) }
+        else if ('next' in d) { if (saveDelivery(true)) show('pay') }
+        else if ('place' in d) { place(t) }
+        else if ('receipt' in d) { receipt() }
+        else if ('again' in d) { order.items.forEach(it => { if (MENU[it.id]) bag[it.id] = (bag[it.id] || 0) + it.qty }); saveBag(true); show('cart') }
+        else if ('close' in d) { closeDrawer() }
+      });
+      syncCount(); syncTrack();
+
+      /* ================= doneness guide ================= */
+      const DN = [
+        { t: '49°C', m: '3 min', c: 'saturate(1.4) hue-rotate(-10deg) brightness(.92) contrast(1.08)', n: 'Cool, deep-red centre. Soft and silky, for purists who want the beef at its purest.' },
+        { t: '54°C', m: '4 min', c: 'none', n: 'Our recommendation. Warm and rosy all the way through, with the marbling just melted.' },
+        { t: '60°C', m: '5 min', c: 'saturate(.72) sepia(.2) brightness(1.02)', n: 'A pink blush and a firmer bite. Still juicy, thanks to the fat in a ribeye.' },
+        { t: '65°C', m: '6 min', c: 'saturate(.42) sepia(.42) brightness(.94)', n: 'Just a hint of pink. Rest it a little longer so the juices settle back in.' }
+      ];
+      const slice = $('#slice'), tabs = $$('.tabs button');
+      function setD(k) { const o = DN[k]; tabs.forEach((b, j) => b.setAttribute('aria-pressed', j === k)); $('#dT').textContent = o.t; $('#dM').textContent = o.m; $('#dN').textContent = o.n; slice.querySelector('img').style.filter = o.c; $('#dL').textContent = tabs[k].textContent }
+      tabs.forEach((b, k) => b.addEventListener('click', () => setD(k)));
+      setD(1);
+    })();
+  </script>
+</body>
+
+</html>
